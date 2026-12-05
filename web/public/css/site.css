@@ -670,3 +670,21 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 .install code{font:500 14px/1 ui-monospace,Menlo,Consolas,monospace;padding:14px 18px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--text)}
 .install .btn svg{width:15px;height:15px}
 @media(max-width:760px){.ghl{display:none}}
+
+/* rail: never cover content; label only when there is room, or on hover */
+.rail a span{padding:5px 8px;background:rgba(5,5,5,.86);border:1px solid var(--line)}
+@media (max-width:1679px){.rail a.cur span{opacity:0;transform:translateX(6px)}.rail a:hover span{opacity:1;transform:none}}
+/* mobile: token rows wrap cleanly, comparison table becomes stacked cards */
+.rows .r b{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .rows .r b.mono{white-space:normal;max-width:62%}
+  .vs{min-width:0;border:0}
+  .vs thead{display:none}
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:100%}
+  .vs tr{border:1px solid var(--line);margin-bottom:12px}
+  .vs tbody th{width:auto;padding:14px 16px 6px;border-top:0;font-size:14px}
+  .vs td{padding:8px 16px 12px;border-top:1px solid var(--line)}
+  .vs td::before{display:block;margin-bottom:6px;font:600 9.5px/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .vs td:nth-of-type(1)::before{content:"A typical vault token"}
+  .vs td:nth-of-type(2)::before{content:"Crusader Vault";color:var(--red-hi)}
+}

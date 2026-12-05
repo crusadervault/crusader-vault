@@ -184,16 +184,16 @@ tio.observe($("term"));
 
 /* ---------- verify list + live config ---------- */
 const VER = [
-  ["Post-quantum vault contracts", "ML-DSA-65 and SLH-DSA verified on-chain; no admin, no upgrade.", "live", "Tested", "#verify"],
-  ["Engine: Tithe, Burner, Bounty pool", "Split on arrival, buyback can only burn, 2-day timelock.", "live", "Tested", "#tithe"],
-  ["Local guards (CLI)", "Clipboard, packages, secrets and the AI-agent Shield.", "live", "Open source", "#gate"],
+  ["Post-quantum vault contracts", "ML-DSA-65 and SLH-DSA verified on-chain; no admin, no upgrade.", "live", "Source", "https://github.com/crusadervault/crusader-vault/tree/main/vault/contracts"],
+  ["Engine: Tithe, Burner, Bounty pool", "Split on arrival, buyback can only burn, 2-day timelock.", "live", "Source", "https://github.com/crusadervault/crusader-vault/tree/main/vault/contracts/engine"],
+  ["Local guards (CLI)", "Clipboard, packages, secrets and the AI-agent Shield.", "live", "GitHub", "https://github.com/crusadervault/crusader-vault"],
   ["Address scanner", "Reads Robinhood Chain, Ethereum, Base, Arbitrum and Bitcoin.", "live", "Try it", "#scan"],
   ["Contracts on Robinhood Chain", "Addresses and verified source on the explorer.", "soon", "At deploy", ""],
   ["$CRUSADE token and burn log", "Every burn with its transaction and money source.", "soon", "At launch", ""],
 ];
 const renderVerify = (cfg) => {
   $("verifyList").innerHTML = VER.map(([t, p, s, l, href], i) => {
-    let link = href ? `<a href="${href}">${l}</a>` : `<span class="tag soon">${l}</span>`;
+    let link = href ? `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>` : `<span class="tag soon">${l}</span>`;
     if (i === 4 && cfg?.contracts?.factory) link = `<a href="${cfg.explorer}/address/${cfg.contracts.factory}" target="_blank" rel="noopener">factory ${cfg.contracts.factory.slice(0, 6)}…</a>`;
     if (i === 5 && cfg?.token) link = `<a href="/api/burns">burn log</a>`;
     return `<div><div><b>${t}</b>${s === "live" ? '<span class="tag live">live</span>' : ""}<p>${p}</p></div>${link}</div>`;
