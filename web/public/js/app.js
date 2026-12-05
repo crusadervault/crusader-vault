@@ -97,10 +97,10 @@ function render() {
 }
 function tick(n) {
   const before = Math.floor(S.h / 24); S.h += n;
+  log("info", `Time advanced ${n} hours.`);
   if (Math.floor(S.h / 24) > before) { S.spent = 0; S.agent = 0; log("info", "A new day: Squire and agent allowances reset."); }
   if (S.rec && S.h >= S.rec) { S.rec = null; log("no", "48-hour delay passed with no veto. Primary key replaced by the recovery key."); }
   if (S.guard && S.h >= S.guard) { S.guard = null; S.votes = 0; log("no", "Council delay passed. Keys replaced with 2-of-3 guardian approval."); }
-  log("info", `Time advanced ${n} hours.`);
 }
 const amt = (id) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
 $("dSpend").onclick = () => act(() => { const a = amt("dAmt");
@@ -141,10 +141,13 @@ async function scan(a) {
   a = a.trim(); const short = `<span class="mono">${esc(a.length > 18 ? a.slice(0, 8) + "…" + a.slice(-6) : a)}</span>`;
   if (!a) return verdict("na", "Empty", "Enter an address first", "Paste an EVM (0x…) or Bitcoin (1…, 3…, bc1q…, bc1p…) address.");
   const isEvm = /^0x[0-9a-fA-F]{40}$/.test(a), isTr = /^bc1p[02-9ac-hj-np-z]{58}$/i.test(a), isBtc = /^bc1q[02-9ac-hj-np-z]{38,58}$/i.test(a) || /^[13][1-9A-HJ-NP-Za-km-z]{25,34}$/.test(a);
+  if (/.eth$/i.test(a)) return verdict("na", "ENS name", "Paste the 0x address instead", "ENS names are not looked up here yet. Open the name on app.ens.domains, copy its 0x address and paste that. Example: vitalik.eth is 0xd8dA…6045.");
   if (!isEvm && !isTr && !isBtc) return verdict("na", "Not recognised", "Address format does not match", "EVM addresses start with 0x and are 42 characters; Bitcoin addresses start with 1, 3 or bc1.");
   verdict("", "Scanning", `Reading ${short}…`, "Checking the chains for any transaction this address has signed.");
   let r = null;
   try { const res = await fetch("/api/exposure?address=" + encodeURIComponent(a), { signal: AbortSignal.timeout(20000) }); if (res.ok) r = await res.json(); } catch { /* offline: fall back to type */ }
+  if (r?.kind === "burn") return verdict("na", "Burn address", `${short}: nobody holds this key`, "This is a burn address. Coins sent here are gone for good, and no one can sign for it, so there is no key to expose.", [], chainRows(r.chains));
+  if (r?.kind === "contract") { const on = r.chains.filter((c) => c.contract).map((c) => c.name).join(", "); return verdict("na", "Smart contract", `${short}: a contract, not a wallet`, `This address is a smart contract on ${esc(on)}. Contracts have no private key, so there is nothing for a quantum computer to recover here. Scan the wallet that owns or uses it instead.`, [], chainRows(r.chains)); }
   if (isTr) return verdict("hi", "Bitcoin Taproot · exposed", `${short}: public key already exposed`, "A Taproot (bc1p) address contains its public key directly. Anyone who sees the address sees the key, before any transaction.", ["High priority to move into the vault.", "Stop receiving new funds here."], r?.chains ? chainRows(r.chains) : "");
   if (r?.chains?.some((c) => c.exposed)) {
     const where = r.chains.filter((c) => c.exposed).map((c) => c.name).join(", ");

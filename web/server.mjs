@@ -41,10 +41,17 @@ async function exposure(addr) {
   let v;
   if (/^0x[0-9a-fA-F]{40}$/.test(addr)) {
     const chains = await Promise.all(EVM.map(async (c) => {
-      try { const n = parseInt(await rpc(c.rpc, "eth_getTransactionCount", [addr, "latest"]), 16); return { name: c.name, nonce: n, exposed: n > 0 }; }
+      try {
+        const [nc, code] = await Promise.all([rpc(c.rpc, "eth_getTransactionCount", [addr, "latest"]), rpc(c.rpc, "eth_getCode", [addr, "latest"])]);
+        const n = parseInt(nc, 16), delegated = /^0xef0100/i.test(code || ""), contract = !!code && code !== "0x" && !delegated;
+        // a contract has no private key, so its nonce (contracts it created) reveals nothing
+        return { name: c.name, nonce: contract ? 0 : n, contract, exposed: !contract && n > 0 };
+      }
       catch { return { name: c.name, error: true }; }
     }));
-    v = { kind: "evm", chains, exposed: chains.some((c) => c.exposed) };
+    const burn = /^0x0{40}$/i.test(addr) || /^0x0{36}dead$/i.test(addr) || /^0x000000000000000000000000000000000000dead$/i.test(addr);
+    const contract = chains.some((c) => c.contract);
+    v = { kind: burn ? "burn" : contract ? "contract" : "evm", chains, exposed: !burn && !contract && chains.some((c) => c.exposed) };
   } else {
     let row;
     try {
