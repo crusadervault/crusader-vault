@@ -1,0 +1,8 @@
+node_modules/
+.env
+vault/node_modules/
+vault/artifacts/
+vault/cache/
+web/src-img/
+konten-x/
+PLAN.md

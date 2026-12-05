@@ -1,0 +1,40 @@
+{
+  "name": "crusaders",
+  "version": "0.1.0",
+  "description": "Crusaders: local guards for your clipboard, npm installs, secret files and AI coding agents. Part of Crusader Vault. Nothing leaves your computer.",
+  "homepage": "https://crusadervault.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crusadervault/crusader-vault.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crusadervault/crusader-vault/issues"
+  },
+  "author": "Crusader Vault",
+  "license": "MIT",
+  "bin": {
+    "crusaders": "bin/crusaders.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "security",
+    "clipboard",
+    "wallet",
+    "crypto",
+    "npm",
+    "supply-chain",
+    "claude-code",
+    "ai-agent"
+  ]
+}

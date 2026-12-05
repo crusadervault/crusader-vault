@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crusader Vault · The post-quantum vault with a chain of command</title>
+<meta name="description" content="A vault for the quantum age on Robinhood Chain: ML-DSA-65 and SLH-DSA keys verified on-chain, keys that hold rank, AI agents with hard limits, and a local guard for the machine you sign from.">
+<meta property="og:title" content="Crusader Vault">
+<meta property="og:description" content="Post-quantum vault with a chain of command. Every oath enforced on-chain.">
+<meta property="og:image" content="/img/icon-512.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/cross.webp">
+<link rel="stylesheet" href="/css/site.css?v=15">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="iv t"></div><div class="iv b"></div><div class="ic"><img src="/img/cross.webp" alt="" width="120" height="120"><i></i><p>Non nobis, Domine</p></div></div>
+<script>try{if(sessionStorage.getItem("cvIntro")||matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("intro").remove();else sessionStorage.setItem("cvIntro","1")}catch(e){}</script>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="torch" id="torch" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Crusader Vault home"><img src="/img/cross-256.png" alt="" width="26" height="26">CRUSADER VAULT</a>
+    <nav><ul id="menu">
+      <li><a href="#chronicle">Chronicle</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#trial">Trial</a></li>
+      <li><a href="#scan">Scanner</a></li>
+      <li><a href="#gate">Gatehouse</a></li>
+      <li><a href="#tithe">Tithe</a></li>
+      <li><a href="#verify">Verify</a></li>
+    </ul></nav>
+    <a class="ghl" href="https://github.com/crusadervault/crusader-vault" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <span class="ca" id="caPill" title="The official contract address appears here at launch">$CRUSADE · not launched</span>
+    <a class="btn red sm" href="#forge">Forge a vault</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <div class="prog"><i id="progress"></i></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div>
+  <canvas id="ash" aria-hidden="true"></canvas>
+  <div class="hero-bg" id="heroBg"><img src="/img/hero.webp" srcset="/img/hero-sm.webp 960w,/img/hero.webp 1920w" sizes="100vw" alt=""></div>
+  <div class="wrap hero-copy">
+    <div class="crest in-1" id="emblem" aria-hidden="true"><div class="halo"></div><img class="crossimg" src="/img/cross.webp" alt="" width="200" height="200" fetchpriority="high"><div class="sheen"></div></div>
+    <p class="wordmark in-1">Crusader Vault</p>
+    <p class="kicker in-2">Post-quantum vault <span>✠</span> Robinhood Chain</p>
+    <h1 class="in-3">The siege of the quantum age<br><em>has begun.</em></h1>
+    <p class="lede in-4">Every key you have ever exposed is a gate waiting for the right machine. Crusader Vault stands between your treasure and that siege: NIST post-quantum signatures checked on-chain, keys that hold rank, and a guard on the machine you sign from.</p>
+    <div class="cta in-4">
+      <a class="btn red" href="#forge">Forge your vault <svg viewBox="0 0 14 14"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+      <a class="btn ghost" href="#scan">Scan your address</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="specs in-5">
+      <div><dt>FIPS 204</dt><dd>ML-DSA-65 primary key</dd></div>
+      <div><dt>FIPS 205</dt><dd>SLH-DSA recovery key</dd></div>
+      <div><dt>2 of 3</dt><dd>Guardians to swap keys</dd></div>
+      <div><dt>48 h</dt><dd>Veto window on recovery</dd></div>
+    </dl>
+  </div>
+  <a class="scrollcue" href="#proof" aria-label="Scroll down"><i></i></a>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in"><span>ML-DSA-65</span><b>✠</b><span>SLH-DSA recovery</span><b>✠</b><span>No admin key</span><b>✠</b><span>48 h veto</span><b>✠</b><span>Guardians two of three</span><b>✠</b><span>Every burn on the record</span><b>✠</b><span>Non nobis, Domine</span><b>✠</b><span>Robinhood Chain</span><b>✠</b></div></div>
+<!-- PROOF -->
+<section class="sec proofsec" id="proof">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label">Measured</p>
+      <h2>Numbers from the test suite, not a pitch.</h2></div>
+      <p>Every figure comes from our own tests: real ML-DSA-65 and SLH-DSA keys and signatures, verified by the vault contracts on a local Robinhood-compatible chain.</p>
+    </div>
+    <div class="stats rv">
+      <div><b data-count="5.42" data-dec="2">5.42</b><span>M gas per withdrawal</span><small>Full ML-DSA-65 verification on-chain.</small></div>
+      <div><b data-count="3309">3,309</b><span>bytes per signature</span><small>A flipped bit is refused.</small></div>
+      <div><b data-count="1.31" data-dec="2">1.31</b><span>M gas per recovery</span><small>SLH-DSA checked by the contract.</small></div>
+      <div><b data-count="48" data-suf=" h">48 h</b><span>before a recovery lands</span><small>Vetoable the whole time.</small></div>
+      <div><b id="testCount">—</b><span>tests passing</span><small>Vault, engine and guards. <a href="#verify">See them</a></small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cine" id="c1">
+  <div class="cine-img"><img src="/img/campaign.webp" srcset="/img/campaign-sm.webp 960w,/img/campaign.webp 1920w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap cine-copy"><p class="cine-yr">Anno Domini MCXIX</p><p class="cine-line">Non nobis, Domine, non nobis,<br><em>sed nomini tuo da gloriam.</em></p><p class="cine-sub">Not to us, Lord, not to us, but to your name give glory. The Templar motto, from Psalm 115.</p></div>
+</section>
+
+<!-- CHRONICLE -->
+<section class="chron" id="chronicle">
+  <div class="chron-pin">
+    <div class="wrap chron-head">
+      <div class="sh rv">
+        <p class="label"><span class="num">I</span>The chronicle</p>
+        <h2>The first great vault was Templar.</h2>
+      </div>
+      <p class="rv">Kings trusted their gold to the Temple. A pilgrim could leave coin at a Templar house in Europe, carry only a sealed letter, and draw the same sum in the Holy Land. Crusader Vault brings that idea to the quantum age.</p>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="wrap"><div class="timeline"><div class="tl-line"><i id="tlFill"></i></div><div class="tl-years" id="tlYears"></div></div></div>
+  </div>
+</section>
+
+<!-- THREAT -->
+<section class="sec threat" id="threat">
+  <div class="wrap two">
+    <figure class="photo rv">
+      <img src="/img/threat.webp" srcset="/img/threat-sm.webp 960w,/img/threat.webp 1920w" sizes="(max-width:900px) 100vw,50vw" alt="A knight in the rain before castle walls" loading="lazy">
+    </figure>
+    <div class="rv">
+      <p class="label"><span class="num">II</span>The threat</p>
+      <h2>The siege has already begun.</h2>
+      <p class="body">Once an address sends a transaction, its public key sits on the chain forever. A large enough quantum computer running Shor's algorithm can derive the private key from it. The enemy can <b>harvest now and breach later</b>.</p>
+      <p class="body">Crusader Vault moves your treasure behind lattice and hash-based signatures with no known efficient quantum attack. The armour is heavier:</p>
+      <div class="sigs" id="cmp"></div>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<!-- ORDER -->
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">III</span>The order</p><h2>Every key holds a rank.</h2></div>
+      <p>One key for everything is one point of ruin. Here power is divided like a military order: the Grand Master commands, every other key is bound by its oath, and the contract checks the rank on every move.</p>
+    </div>
+    <div class="ranks rv" id="ranks"></div>
+    <details class="matrixbox rv">
+      <summary>Show the full permission table</summary>
+      <div class="scrollx"><table class="matrix" id="matrix"></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="cine" id="c2">
+  <div class="cine-img"><img src="/img/march.webp" srcset="/img/march-sm.webp 960w,/img/march.webp 1920w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap cine-copy"><p class="cine-yr">The Rule of the Temple</p><p class="cine-line">Every brother was bound by the Rule.<br><em>Every key is bound by the contract.</em></p><p class="cine-sub">Seventy-two articles fixed who could do what. Crusader Vault writes the same discipline into code no one can break.</p></div>
+</section>
+
+<!-- TRIAL -->
+<section class="sec trialsec" id="trial">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">IV</span>The trial</p><h2>Put every oath to the test.</h2></div>
+      <p>The vault rules run live below. Overspend the daily limit, raise the Sentinel, start a recovery and veto it, call the council, and watch each move be accepted or refused, exactly as the contract would.</p>
+    </div>
+    <div class="trial rv">
+      <div class="panel">
+        <div class="sim-top"><div><b id="bal">5,000</b><span>Vault balance · USDG</span></div><div><b id="clock">Day 1, 09:00</b><span>Simulated time</span></div></div>
+        <div class="status ok" id="status">The fortress holds.</div>
+        <div class="quota"><div class="lbl"><span>Squire's daily allowance</span><span id="quotaTxt" class="mono">0 / 500 USDG</span></div><div class="qbar"><i id="quota"></i></div></div>
+        <div class="ctl"><div class="k"><span>Squire</span>Daily spend</div><div class="row"><input id="dAmt" type="number" value="150" min="1" aria-label="Amount"><button class="btn red sm" id="dSpend">Send</button><span class="hint">Limit <b id="limTxt">500 USDG</b> a day</span></div></div>
+        <div class="ctl"><div class="k"><span>Grand Master</span>Large withdrawal</div><div class="row"><input id="pAmt" type="number" value="1200" min="1" aria-label="Amount"><button class="btn sm" id="pSpend">Sign with ML-DSA</button></div></div>
+        <div class="ctl"><div class="k"><span>Knight</span>AI agent pays a service</div><div class="row"><select id="aTo" aria-label="Destination"><option>api.weather</option><option>api.search</option><option>unknown.xyz</option></select><button class="btn sm" id="aPay">Pay 5 USDG</button></div></div>
+        <div class="ctl"><div class="k"><span>Sentinel</span>Freeze</div><div class="row"><button class="btn sm" id="freeze">Sentinel: freeze</button><button class="btn sm" id="sUnfreeze">Sentinel: unfreeze</button><button class="btn sm" id="pUnfreeze">Grand Master: unfreeze</button></div></div>
+        <div class="ctl"><div class="k"><span>Seneschal</span>Recovery</div><div class="row"><button class="btn sm" id="rec">Start recovery</button><button class="btn sm" id="recCancel">Grand Master: veto</button></div></div>
+        <div class="ctl"><div class="k"><span>Council</span>Guardians</div><div class="row"><div class="votes" id="votes"></div><button class="btn sm" id="vote">Next guardian approves</button></div></div>
+        <div class="ctl"><div class="k"><span>Time</span>Let the hours pass</div><div class="row"><button class="btn sm" id="t12">+12 hours</button><button class="btn sm" id="t24">+24 hours</button><button class="btn sm" id="reset">Restart</button></div></div>
+      </div>
+      <div class="panel logpanel">
+        <div class="loghead"><h3>Contract chronicle</h3><button class="btn sm" id="undo">Undo</button></div>
+        <ul class="log" id="log" aria-live="polite"></ul>
+        <p class="note">A simulation with a sample 5,000 USDG balance. It mirrors the contract's rules and is not connected to a chain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<!-- SCANNER -->
+<section class="sec" id="scan">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="label"><span class="num">V</span>Reconnaissance</p>
+      <h2>Is your address already exposed?</h2>
+      <p class="body">Paste an EVM or Bitcoin address. The scanner reads its history on Robinhood Chain, Ethereum, Base and Arbitrum (or Bitcoin) and tells you whether its public key is already visible to the enemy.</p>
+      <form class="scanf" id="scanF"><input id="addr" placeholder="0x…  or  bc1…" autocomplete="off" spellcheck="false" aria-label="Address"><button class="btn red">Scan</button></form>
+      <div class="ex">Try <button type="button" data-a="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">vitalik.eth</button><button type="button" data-a="0x52908400098527886E0F7030069857D2E4169EE7">0x5290…9EE7</button><button type="button" data-a="bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297">bc1p…3297</button><button type="button" data-a="bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq">bc1q…5mdq</button></div>
+      <p class="note">Read-only. Nothing is signed and nothing is stored.</p>
+    </div>
+    <div class="verdict panel rv" id="verdict" aria-live="polite"><span class="pill">Awaiting address</span><h3>Nothing scanned yet</h3><p>Your result appears here: exposure level, where the key was revealed, and what to do next.</p></div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<!-- GATEHOUSE -->
+<section class="sec" id="gate">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">VI</span>The gatehouse</p><h2>The vault guards the treasure. The order guards your machine.</h2></div>
+      <p>Most wallets are not lost to quantum computers. They are lost on the laptop: a swapped clipboard, a fake npm package, a key left in a .env, an AI agent told to read the wrong file. Crusaders runs locally and stops those before you sign. <span class="tag live">live · open source</span></p>
+    </div>
+    <div class="gate rv">
+      <div class="guards" id="guards">
+        <button class="guard on" data-g="0"><span class="gi">I</span><span><b>Templar · Clipboard</b><small>Catches a copied wallet address swapped by malware within 1.5 seconds, and look-alike addresses used in poisoning.</small><code>crusaders clipboard --restore</code></span></button>
+        <button class="guard" data-g="1"><span class="gi">II</span><span><b>Hospitaller · Packages</b><small>Checks an npm package before you install it: typo names, fresh hijacked versions, install scripts that read your keys.</small><code>crusaders npm &lt;package&gt;</code></span></button>
+        <button class="guard" data-g="2"><span class="gi">III</span><span><b>Teutonic · Secrets</b><small>Finds seed phrases, private keys and API keys in plain files. Prints only a masked preview.</small><code>crusaders scan [folder]</code></span></button>
+        <button class="guard" data-g="3"><span class="gi">IV</span><span><b>Shield · AI agents</b><small>A hook for Claude Code and other agents: blocks wiping drives, piping the internet into a shell, reading keys and uploading secrets.</small><code>crusaders shield install</code></span></button>
+      </div>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span id="termTitle">crusaders · templar</span></div><pre id="term"></pre></div>
+    </div>
+    <div class="install rv"><code>npx crusaders help</code><a class="btn sm" href="https://www.npmjs.com/package/crusaders" target="_blank" rel="noopener">npm package</a><a class="btn sm" href="https://github.com/crusadervault/crusader-vault" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a></div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<!-- KNIGHTS -->
+<section class="sec" id="knights">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">VII</span>The new knights</p><h2>Knighthood for AI agents.</h2></div>
+      <p>Give your agent its own key and a clear oath. It pays for HTTP 402 services from its allowance, but it can never touch the treasury, change a setting or outlive its expiry date.</p>
+    </div>
+    <ol class="steps rv">
+      <li><span>01</span><b>The agent asks</b><p>The server answers 402 Payment Required with a price in USDG.</p></li>
+      <li><span>02</span><b>It signs</b><p>With its own agent key, never the primary key.</p></li>
+      <li><span>03</span><b>The oath is checked</b><p>Destination allowed, allowance left, key active, vault not frozen.</p></li>
+      <li><span>04</span><b>Payment settles</b><p>USDG moves from the allowance to the provider. Over the limit, it reverts.</p></li>
+      <li><span>05</span><b>The gate opens</b><p>The agent retries with proof of payment. Each proof works once.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cine" id="c3">
+  <div class="cine-img"><img src="/img/rider.webp" srcset="/img/rider-sm.webp 960w,/img/rider.webp 1920w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap cine-copy"><p class="cine-yr">The knight's allowance</p><p class="cine-line">A knight rode with his allowance,<br><em>never with the treasury.</em></p><p class="cine-sub">Agent keys carry a daily limit, an allowlist and an expiry date. The treasury stays sealed behind the Grand Master's key.</p></div>
+</section>
+
+<!-- TITHE -->
+<section class="sec tithe" id="tithe">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">VIII</span>The tithe</p><h2>Revenue in. Supply out. Every coin on the record.</h2></div>
+      <p>The order lived on tithes. So does the vault. Every fee lands in the Tithe contract, is split by fixed shares, and can only leave to three places. No team wallet in the middle, and every buyback carries the source of its money.</p>
+    </div>
+    <div class="engine panel rv" id="engine">
+      <div class="col">
+        <h4>Three sources</h4>
+        <div class="src"><b>Creator fees</b><small>Every $CRUSADE trade on Pons, from day one</small></div>
+        <div class="src"><b>Sentinel subscriptions</b><small>24/7 watchtower that freezes on trouble</small></div>
+        <div class="src"><b>x402 services</b><small>Relayed ML-DSA withdrawals, deep scans</small></div>
+      </div>
+      <div class="core">
+        <img src="/img/cross-256.png" alt="" width="84" height="84">
+        <b>The Tithe</b>
+        <div class="split3"><i style="flex:40"></i><i style="flex:30"></i><i style="flex:30"></i></div>
+        <div class="legend"><span>burn 40</span><span>bounty 30</span><span>ops 30</span></div>
+        <p>Splits every payment on arrival. Shares change only through a public 2-day timelock, and buyback can never drop below 30%.</p>
+      </div>
+      <div class="col">
+        <h4>Three destinations</h4>
+        <div class="dst"><div><b>Buy &amp; burn</b><small>The Burner can only buy $CRUSADE and send it to 0x…dEaD</small></div><em>40%</em></div>
+        <div class="dst"><div><b>Bounty pool</b><small>Paid to whoever reports a new threat first, after a 48 h public window</small></div><em>30%</em></div>
+        <div class="dst"><div><b>Operations</b><small>Relayer gas, watchtower servers, audits</small></div><em>30%</em></div>
+      </div>
+    </div>
+
+    <div class="tiers rv">
+      <div class="tier"><p class="t">Squire</p><h3>Free</h3><p class="req">for everyone</p><ul><li>Address exposure scanner</li><li>Vault trial and the full contracts</li><li>Local guards: clipboard, packages, secrets, Shield</li></ul></div>
+      <div class="tier featured"><p class="t">Knight</p><h3>Hold 0.1%</h3><p class="req">1,000,000 $CRUSADE · checked by signature</p><ul><li>Relayed ML-DSA withdrawals, gas paid</li><li>Sentinel watchtower for one vault</li><li>Deep scans across every chain</li><li>Threat feed updates for the local guards</li></ul></div>
+      <div class="tier"><p class="t">Grand Master</p><h3>Hold 0.5%</h3><p class="req">5,000,000 $CRUSADE · checked by signature</p><ul><li>Everything a Knight gets</li><li>Watchtower for up to ten vaults</li><li>Agent keys with policy alerts</li><li>A vote on bounty awards</li></ul></div>
+    </div>
+
+    <div class="scrollx rv"><table class="vs">
+      <thead><tr><th>What matters</th><th>A typical vault token</th><th>Crusader Vault</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where fees go</th><td>A team-controlled treasury wallet</td><td>The Tithe contract, split on arrival</td></tr>
+        <tr><th scope="row">Buyback funding</th><td>Service revenue only, often near zero at launch</td><td>Creator fees from day one, plus subscriptions and x402</td></tr>
+        <tr><th scope="row">Can the team redirect buyback money?</th><td>Yes, it is their wallet</td><td>No: buyback funds can only reach the Burner, which can only burn</td></tr>
+        <tr><th scope="row">Proof of each buyback</th><td>A transaction, source unknown</td><td>A transaction tagged with its source on-chain</td></tr>
+        <tr><th scope="row">Changing the rules</th><td>Whenever the team wants</td><td>Public 2-day timelock, hard bounds in code</td></tr>
+        <tr><th scope="row">Protection beyond the chain</th><td>None</td><td>Local guards for clipboard, packages, secrets and AI agents</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<section class="cine" id="c4">
+  <div class="cine-img"><img src="/img/krak.webp" srcset="/img/krak-sm.webp 1280w,/img/krak.webp 2560w" sizes="100vw" alt="Krak des Chevaliers, the Hospitaller fortress in Syria" loading="lazy"></div>
+  <div class="wrap cine-copy"><p class="cine-yr">Krak des Chevaliers · 1142 – 1271</p><p class="cine-line">Held by the Order for 129 years.<br><em>Built to outlast the siege.</em></p><p class="cine-sub">The vault is raised the same way: no admin key, no upgrade path, source verified on-chain. It does not need us to keep standing.</p></div>
+</section>
+
+<!-- VERIFY + SEAL -->
+<section class="sec" id="verify">
+  <div class="wrap">
+    <div class="sh split rv">
+      <div><p class="label"><span class="num">IX</span>The seal</p><h2>Don't trust the knight. Check the seal.</h2></div>
+      <p>Everything here is either live and checkable, or clearly marked as arriving at launch. Contract addresses are published only on this page.</p>
+    </div>
+    <div class="sealgrid">
+      <div class="verify rv" id="verifyList"></div>
+      <div class="tokbox panel rv" id="token">
+        <div class="coin" aria-label="The $CRUSADE coin: a red enamel cross on blackened steel; reverse MCXIX, Non nobis Domine">
+          <div class="coin-glow"></div>
+          <div class="coin-flip"><img class="cf" src="/img/coin-hero.webp" alt="" width="360" height="360" loading="lazy"><img class="cb" src="/img/coin-back-angle.webp" alt="" width="360" height="360" loading="lazy"></div>
+          <div class="coin-shadow"></div>
+        </div>
+        <div class="rows">
+          <div class="r"><b>The $CRUSADE token</b><span class="tag soon">not launched</span></div>
+          <div class="r"><span>Contract address</span><b class="mono" id="caBox">announced only on this page</b></div>
+          <div class="r"><span>Launch</span><b>Pons · Robinhood Chain</b></div>
+          <div class="r"><span>Role</span><b>Knight and Grand Master access · buy &amp; burn</b></div>
+          <div class="r"><span>Price</span><b>From on-chain trades only</b></div>
+        </div>
+        <p class="note">Beware of fakes using this name or emblem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i></i><img src="/img/cross-256.png" alt=""><i></i></div>
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faqwrap">
+    <div class="sh rv"><p class="label">Council of questions</p><h2>Before you take the oath.</h2></div>
+    <div class="faq rv">
+      <details><summary>Can quantum computers break wallets today?</summary><p>No machine can today. The risk is "harvest now, breach later": public keys already on the chain will still be there when such a machine exists.</p></details>
+      <details><summary>Why do primary-key withdrawals cost more gas?</summary><p>An ML-DSA-65 signature is 3,309 bytes and the contract verifies it in full, about 5.4 million gas. That is why small daily spending goes through the Squire key with a daily limit, and why Knights get relayed withdrawals with the gas paid.</p></details>
+      <details><summary>What if I lose my primary key?</summary><p>Use the SLH-DSA recovery key you keep offline, or ask two of your three guardians. Both take effect only after a delay, so the real owner has time to veto.</p></details>
+      <details><summary>Can the Sentinel or the team steal funds?</summary><p>No. The Sentinel can only call freeze(); unfreezing needs the primary key. The vault has no admin and no upgrade path, so nobody but your keys can move what is inside.</p></details>
+      <details><summary>Where does the buyback money come from?</summary><p>From the Tithe contract: creator fees on every $CRUSADE trade, Sentinel subscriptions and x402 services. 40% goes to the Burner, which can only buy $CRUSADE and send it to the dead address. Each burn is listed with its transaction and source.</p></details>
+      <details><summary>Do the local guards send my files anywhere?</summary><p>No. Crusaders runs on your machine and has no server. It is open source, so you can read every rule it applies.</p></details>
+      <details><summary>Have the contracts been audited?</summary><p>Not yet. They are tested with real post-quantum keys and signatures, and the source will be verified on the explorer at deploy. Don't store funds you can't afford to lose; nothing on this page is financial advice.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE / FORGE -->
+<section class="finale" id="forge">
+  <div class="finale-bg"><img src="/img/fortress.webp" srcset="/img/fortress-sm.webp 1280w,/img/fortress.webp 2560w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <img class="fcross rv" src="/img/cross.webp" alt="" width="120" height="120" loading="lazy">
+    <p class="label center rv">Non nobis, Domine</p>
+    <h2 class="rv">Take the oath. Hold the gate.</h2>
+    <ol class="forge rv">
+      <li><span>I</span><b>Forge the vault</b><p>Generate ML-DSA-65 and SLH-DSA keys on your own device. One transaction creates the vault.</p></li>
+      <li><span>II</span><b>Scout old wallets</b><p>Find which addresses already show their public key, ranked by risk.</p></li>
+      <li><span>III</span><b>Seal the gates</b><p>Move assets in, set limits, appoint guardians, raise the Sentinel.</p></li>
+    </ol>
+    <div class="cta center rv"><a class="btn red" href="#verify">Vault app opens at launch</a><a class="btn ghost" href="#gate">Guard your machine</a></div>
+    <p class="note center rv">Contracts tested · deploy pending</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="#top"><img src="/img/cross-256.png" alt="" width="26" height="26">CRUSADER VAULT</a><p>A post-quantum vault with a chain of command for keys, and a local guard for the machine you sign from.</p></div>
+      <div><h5>Product</h5><ul><li><a href="#trial">Vault trial</a></li><li><a href="#scan">Scanner</a></li><li><a href="#gate">Gatehouse</a></li><li><a href="#knights">AI knights</a></li></ul></div>
+      <div><h5>The order</h5><ul><li><a href="#chronicle">Chronicle</a></li><li><a href="#order">Chain of command</a></li><li><a href="#tithe">The Tithe</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>Verify</h5><ul><li><a href="#verify">Proof</a></li><li><a href="/api/proof">/api/proof</a></li><li><a href="#token">$CRUSADE</a></li><li><a href="https://github.com/crusadervault/crusader-vault" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.npmjs.com/package/crusaders" target="_blank" rel="noopener">npm · crusaders</a></li></ul></div>
+    </div>
+    <p class="credits">Chronicle images via Wikimedia Commons: paintings and miniatures by Jean Colombe, Émile Signol, François-Marius Granet, Louis-Dominique Papety and medieval chronicles (public domain); Council of Vienne plaque photo by Sebleouf, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, colour-graded. Krak des Chevaliers photo by Vyacheslav Argenberg, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; Ponferrada Templar castle photo by Davidh820, <a href="https://creativecommons.org/licenses/by-sa/3.0/es/" target="_blank" rel="noopener">CC BY-SA 3.0 ES</a>; both colour-graded.</p>
+    <div class="legal"><span>Smart contracts not yet audited. Not financial advice.</span><span>© 2026 Crusader Vault</span></div>
+  </div>
+</footer>
+<script src="/js/app.js?v=13" defer></script>
+</body>
+</html>
