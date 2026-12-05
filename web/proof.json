@@ -1,6 +1,6 @@
 {
   "tests": { "vault": 6, "engine": 20, "guards": 16, "total": 42 },
-  "explorer": "https://explorer.mainnet.chain.robinhood.com",
+  "explorer": "https://robinhoodchain.blockscout.com",
   "contracts": {},
   "token": null
 }

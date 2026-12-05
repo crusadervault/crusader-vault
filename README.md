@@ -6,14 +6,28 @@ Site: [crusadervault.xyz](https://crusadervault.xyz)
 
 | Part | Folder | What it is | State |
 |---|---|---|---|
-| Vault contracts | [`vault/contracts/vault`](vault/contracts/vault) | Smart-contract vault: ML-DSA-65 primary key, SLH-DSA recovery key, daily allowances, guardians, Sentinel, inheritance. No admin key, no upgrade path. | 26 contract tests |
+| Vault contracts | [`vault/contracts/vault`](vault/contracts/vault) | Smart-contract vault: ML-DSA-65 primary key, SLH-DSA recovery key, daily allowances, guardians, Sentinel, inheritance. No admin key, no upgrade path. | 6 tests; deploys from the owner panel |
 | Post-quantum verifiers | [`vault/contracts/pq`](vault/contracts/pq) | On-chain ML-DSA-65 (FIPS 204) and SLH-DSA-128s (FIPS 205) verification | tested |
-| Token engine | [`vault/contracts/engine`](vault/contracts/engine) | Tithe (fee split on arrival), Burner (buyback can only burn), Bounty pool, services | tested, see [ENGINE.md](vault/ENGINE.md) |
+| Token engine | [`vault/contracts/engine`](vault/contracts/engine) | Tithe (fee split on arrival), Burner (buyback can only burn), Bounty pool, services | 20 tests, see [ENGINE.md](vault/ENGINE.md); deploys after the token launch |
 | JS SDK | [`vault/sdk`](vault/sdk) | Key generation and signing for the vault | tested |
 | Crusaders CLI | [`bin`](bin), [`src`](src) | Local guards: clipboard, npm packages, secret files, AI coding agents | 16 tests, on npm as `crusaders` |
 | Site | [`web`](web) | crusadervault.xyz, zero-dependency Node server | live |
 
-Contracts are tested, not yet audited and not yet deployed to mainnet. Keep amounts small until they are.
+Contracts are tested, not audited. Keep amounts small.
+
+## Status
+
+What is live and what is not is checked on every request at [crusadervault.xyz/proof](https://crusadervault.xyz/proof)
+([JSON](https://crusadervault.xyz/proof.json)), against npm, GitHub Actions and Robinhood Chain.
+
+| Claim | Status |
+|---|---|
+| Address exposure scanner | live: [/api/exposure](https://crusadervault.xyz/api/exposure?address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045) |
+| Crusaders CLI | live on npm: `npx crusaders help` |
+| ML-DSA-65 / SLH-DSA verifiers on Robinhood Chain | live (unchanged Hashfort v3.1 verifiers, see [NOTICE.md](vault/NOTICE.md)) |
+| Crusader vault factory | deployed from the owner panel; address on /proof once live |
+| Engine (Tithe, Burner, Bounty pool) | tested; deploys after the $CRUSADE launch (it needs the token address) |
+| $CRUSADE token and burn log | at launch; CA only on crusadervault.xyz and [@crusader_vault](https://x.com/crusader_vault) |
 
 ## Crusaders: local guards
 

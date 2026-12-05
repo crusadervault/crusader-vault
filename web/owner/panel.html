@@ -67,6 +67,14 @@
       <div class="msg" id="devMsg"></div>
     </div>
 
+    <div class="box" style="margin-bottom:16px">
+      <h2><span class="n">4</span>Vault factory</h2>
+      <p>Deploys the Crusader vault factory on Robinhood Chain: one transaction from your wallet, gas only. It uses the ML-DSA-65 and SLH-DSA verifiers that are already live and source-verified on the chain (unchanged MIT code). After this the site lists the factory and vault code under Verify, and anyone can create a vault. The factory has no owner and no admin key.</p>
+      <div class="q" id="facBox">Checking…</div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="facGo" disabled>Deploy vault factory</button></div>
+      <div class="msg" id="facMsg"></div>
+    </div>
+
     <div class="box">
       <h2>Burns</h2>
       <div class="stats" id="stats"></div>
@@ -103,7 +111,7 @@ async function sendTx(tx, msgId) {
   const eth = await wallet(); await onChain(eth);
   if (account.toLowerCase() !== ME.wallet) throw new Error("Switch your wallet back to " + ME.wallet.slice(0, 6) + "…" + ME.wallet.slice(-4) + ", the wallet you signed in with.");
   say(msgId, "Confirm in your wallet…");
-  const hash = await eth.request({ method: "eth_sendTransaction", params: [{ from: account, to: tx.to, value: tx.value, data: tx.data, ...(tx.gas ? { gas: tx.gas } : {}) }] });
+  const hash = await eth.request({ method: "eth_sendTransaction", params: [{ from: account, ...(tx.to ? { to: tx.to } : {}), value: tx.value || "0x0", data: tx.data, ...(tx.gas ? { gas: tx.gas } : {}) }] });
   say(msgId, "Sent. Waiting for the chain…");
   for (let i = 0; i < 120; i++) {
     const r = await eth.request({ method: "eth_getTransactionReceipt", params: [hash] }).catch(() => null);
@@ -149,7 +157,24 @@ async function refresh() {
   $("#stats").innerHTML = v.live ? `<div><b>${v.burnedPct != null ? v.burnedPct.toFixed(2) + "%" : "—"}</b><span>of supply burned</span></div><div><b>$${n(t.buybackUsd, 2)}</b><span>bought back (${t.buybacks || 0})</span></div><div><b>${n(t.devTokens)}</b><span>dev tokens burned</span></div>` : `<div><b>—</b><span>Post the CA to see burns</span></div>`;
   $("#log").innerHTML = (v.burns || []).length ? v.burns.map((b) => `<tr><td>${esc(new Date(b.t).toLocaleString())}</td><td>${b.kind === "buyback" ? "Buy & burn" : b.kind === "dev" ? "Dev burn" : "Burn"}</td><td>${n(b.amount)}</td><td>${b.usd != null ? "$" + n(b.usd, 2) : b.eth ? n(b.eth, 5) + " ETH" : "—"}</td><td><a href="${esc((v.explorer || "").replace(/\/token\/.*/, ""))}/tx/${esc(b.tx)}" target="_blank" rel="noopener">${esc(b.tx.slice(0, 10))}…</a></td></tr>`).join("") : `<tr><td colspan="5">No burns yet.</td></tr>`;
   await devInfo();
+  await showFactory();
 }
+
+// ---------- 4. the vault factory ----------
+async function showFactory() {
+  const f = await api("/api/panel/factory").catch((e) => ({ error: e.message }));
+  if (f.error) { $("#facBox").textContent = f.error; return; }
+  const d = f.deployed || {};
+  if (d.factory) { $("#facBox").innerHTML = `Live: <b>${esc(d.factory)}</b><br>vault code ${esc(d.implementation)} · block ${esc(d.block)} · <a href="https://robinhoodchain.blockscout.com/address/${esc(d.factory)}" target="_blank" rel="noopener" style="color:inherit">explorer</a>`; $("#facGo").hidden = true; return; }
+  $("#facBox").innerHTML = `Not deployed yet. Verifiers: ML-DSA-65 ${esc(f.deploy.verifiers.mldsa)} · SLH-DSA ${esc(f.deploy.verifiers.slhdsa)}`; $("#facGo").disabled = false; $("#facGo").hidden = false;
+}
+$("#facGo").onclick = async () => {
+  try { $("#facGo").disabled = true; const f = await api("/api/panel/factory"); if (!f.deploy) return showFactory();
+    const hash = await sendTx({ data: f.deploy.data, value: "0x0", ...(f.deploy.gas ? { gas: f.deploy.gas } : {}) }, "#facMsg");
+    say("#facMsg", "Deployed. Checking it on chain…"); const r = await api("/api/panel/factory", { hash });
+    say("#facMsg", "Done: factory " + r.factory.slice(0, 8) + "…" + r.factory.slice(-4) + " is live. It now shows on the site under Verify.", "okk"); await showFactory(); }
+  catch (e) { say("#facMsg", e.code === 4001 ? "You declined in the wallet. Nothing was sent." : e.message, "err"); $("#facGo").disabled = false; }
+};
 async function devInfo() {
   $("#devBurn").disabled = true;
   if (!ME.ca) { $("#devBox").textContent = "Post the CA first."; return null; }

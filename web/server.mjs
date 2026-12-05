@@ -8,6 +8,7 @@ import http from "node:http";
 import crypto from "node:crypto";
 import { ethers } from "ethers";
 import { createToken } from "./owner/token.mjs";
+import { createProof } from "./proof.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,6 +80,32 @@ const readProof = () => { try { return JSON.parse(fs.readFileSync(path.join(DIR,
 const DATA = process.env.DATA_DIR || path.join(DIR, ".data");
 fs.mkdirSync(DATA, { recursive: true, mode: 0o700 });
 const token = createToken({ dataDir: DATA });
+// the vault factory: deployed once from the panel by the owner's wallet. It uses the ML-DSA-65 and SLH-DSA verifiers already
+// live and source-verified on Robinhood Chain (unchanged MIT code, see vault/NOTICE.md), so Crusader only deploys its own factory.
+const FACTORY_ART = JSON.parse(fs.readFileSync(path.join(DIR, "owner", "factory-artifact.json"), "utf8"));
+const VERIFIERS = { mldsa: "0xA6a6811188769EA93cB97629EDBC2588F417DbE2", slhdsa: "0x4b2089E758B83b6fcd7F07C7F0D3195BBf25E716" };
+const DEPLOY_FILE = path.join(DATA, "deploy.json");
+const deployed = () => { try { return JSON.parse(fs.readFileSync(DEPLOY_FILE, "utf8")); } catch { return {}; } };
+async function factoryDeployData(from) {
+  const data = new ethers.ContractFactory(FACTORY_ART.abi, FACTORY_ART.bytecode).interface.encodeDeploy([VERIFIERS.mldsa, VERIFIERS.slhdsa]);
+  const tx = { from, data: FACTORY_ART.bytecode + data.slice(2) };
+  let gas = null; try { gas = "0x" + (((await token.provider.estimateGas(tx)) * 125n) / 100n).toString(16); } catch (e) { console.error("factory gas estimate:", e.shortMessage || e.message); }
+  return { to: null, value: "0x0", data: tx.data, gas, verifiers: VERIFIERS };
+}
+async function saveFactory(hash, by) {
+  hash = String(hash || "").trim().toLowerCase(); if (!/^0x[0-9a-f]{64}$/.test(hash)) throw fail("That is not a transaction hash.");
+  let rc = null; for (let i = 0; i < 15 && !rc; i++) { rc = await token.provider.getTransactionReceipt(hash).catch(() => null); if (!rc) await new Promise((r) => setTimeout(r, 2500)); }
+  if (!rc) throw fail("Transaction not found yet. Try again in a few seconds.", 404);
+  if (rc.status !== 1 || !rc.contractAddress) throw fail("That transaction did not create a contract.");
+  const f = new ethers.Contract(rc.contractAddress, FACTORY_ART.abi, token.provider);
+  const tx = await token.provider.getTransaction(hash);
+  if (tx.data.slice(0, FACTORY_ART.bytecode.length).toLowerCase() !== FACTORY_ART.bytecode.toLowerCase()) throw fail("That contract is not the Crusader vault factory.");
+  const implementation = await f.implementation();
+  const rec = { factory: rc.contractAddress, implementation, ...VERIFIERS, tx: hash, block: rc.blockNumber, by, at: new Date().toISOString() };
+  const t = DEPLOY_FILE + ".tmp"; fs.writeFileSync(t, JSON.stringify(rec, null, 1), { mode: 0o600 }); fs.renameSync(t, DEPLOY_FILE);
+  return rec;
+}
+const proof = createProof({ token, deployed, readProof, rpc: (m, p) => rpc(EVM[0].rpc, m, p) });
 const OWNER_HTML = path.join(DIR, "owner", "panel.html"), WALLET_JS = path.join(DIR, "owner", "wallet.js");
 const fail = (msg, status = 400) => Object.assign(new Error(msg), { status });
 const COOKIE = "cv_s", nonces = new Map();
@@ -137,6 +164,8 @@ async function api(req, res, url, ip) {
   if (k === "POST /api/panel/quote") return json(res, 200, await token.quote(b.usd, w));
   if (k === "POST /api/panel/devburn") return json(res, 200, await token.devBurnTx(w));
   if (k === "POST /api/panel/record") return json(res, 200, await token.recordBurn(b.hash));
+  if (k === "GET /api/panel/factory") return json(res, 200, { deployed: deployed(), deploy: deployed().factory ? null : await factoryDeployData(w) });
+  if (k === "POST /api/panel/factory") return json(res, 200, await saveFactory(b.hash, w));
   return json(res, 404, { error: "Not found." });
 }
 const sendFile = (res, f, extra = {}) => fs.readFile(f, (e, d) => { if (e) { res.writeHead(404, HEADERS); return res.end("Not found"); } res.writeHead(200, { ...HEADERS, "content-type": TYPES[path.extname(f)] || "text/plain", "cache-control": "no-cache", ...extra }); res.end(d); });
@@ -146,6 +175,9 @@ http.createServer(async (req, res) => {
   const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").toString().split(",")[0].trim();
   if (req.method === "GET" && url.pathname === "/owner-" + token.panelKey()) return sendFile(res, OWNER_HTML, { "x-robots-tag": "noindex, nofollow", "content-security-policy": PANEL_CSP });
   if (req.method === "GET" && url.pathname === "/owner-wallet.js") return sendFile(res, WALLET_JS);
+  if (req.method === "GET" && (url.pathname === "/proof" || url.pathname === "/proof/")) { const h = await proof.html().catch(() => null); res.writeHead(h ? 200 : 503, { ...HEADERS, "content-type": TYPES[".html"], "cache-control": "no-cache" }); return res.end(h || "The proof checks did not answer. Try again in a minute."); }
+  if (req.method === "GET" && url.pathname === "/proof.json") return json(res, 200, await proof.build().catch(() => ({ error: "checks did not answer" })));
+  if (req.method === "GET" && url.pathname === "/llms.txt") { res.writeHead(200, { ...HEADERS, "content-type": TYPES[".txt"] }); return res.end(proof.llms()); }
   if (url.pathname === "/robots.txt") { res.writeHead(200, { ...HEADERS, "content-type": "text/plain" }); return res.end("User-agent: *\nDisallow: /owner-\nDisallow: /api/\n"); }
   if (url.pathname.startsWith("/api/")) {
     if (limited(ip)) return json(res, 429, { error: "Too many requests. Try again in a minute." });
@@ -158,7 +190,7 @@ http.createServer(async (req, res) => {
       if (!ok) return json(res, 400, { error: "Not an EVM or Bitcoin address" });
       return json(res, 200, { address: a, ...(await exposure(a)) });
     }
-    if (url.pathname === "/api/proof") { const pr = readProof(), c = token.config(); if (c.ca) pr.token = c.ca; return json(res, 200, pr); }
+    if (url.pathname === "/api/proof") { const pr = readProof(), c = token.config(), d = deployed(); if (c.ca) pr.token = c.ca; if (d.factory) pr.contracts = { ...(pr.contracts || {}), factory: d.factory, implementation: d.implementation, mldsa: d.mldsa, slhdsa: d.slhdsa, deployTx: d.tx }; return json(res, 200, pr); }
     if (url.pathname === "/api/health") return json(res, 200, { ok: true });
     return json(res, 404, { error: "Not found" });
   }
