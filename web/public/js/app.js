@@ -189,7 +189,7 @@ tio.observe($("term"));
 const VER = [
   ["Post-quantum vault contracts", "ML-DSA-65 and SLH-DSA verified on-chain; no admin, no upgrade.", "live", "Source", "https://github.com/crusadervault/crusader-vault/tree/main/vault/contracts"],
   ["Engine: Tithe, Burner, Bounty pool", "Split on arrival, buyback can only burn, 2-day timelock.", "live", "Source", "https://github.com/crusadervault/crusader-vault/tree/main/vault/contracts/engine"],
-  ["Local guards (CLI)", "Clipboard, packages, secrets and the AI-agent Shield.", "live", "GitHub", "https://github.com/crusadervault/crusader-vault"],
+  ["Local guards (CLI)", "Clipboard, packages, secrets and the AI-agent Shield. npx crusaders help", "live", "npm", "https://www.npmjs.com/package/crusaders"],
   ["Address scanner", "Reads Robinhood Chain, Ethereum, Base, Arbitrum and Bitcoin.", "live", "Try it", "#scan"],
   ["Contracts on Robinhood Chain", "Addresses and verified source on the explorer.", "soon", "At deploy", ""],
   ["$CRUSADE token and burn log", "Every burn with its transaction and money source.", "soon", "At launch", ""],
