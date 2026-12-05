@@ -209,6 +209,21 @@ fetch("/api/proof").then((r) => (r.ok ? r.json() : null)).then((cfg) => {
   if (cfg.token) { $("caPill").textContent = "$CRUSADE · " + cfg.token.slice(0, 6) + "…" + cfg.token.slice(-4); $("caBox").textContent = cfg.token; }
   renderVerify(cfg);
 }).catch(() => {});
+// live token: buy link, burned supply and the latest burns, all read from the chain by the server
+const fmtN = (x, d = 0) => Number(x || 0).toLocaleString("en-US", { maximumFractionDigits: d });
+fetch("/api/token").then((r) => (r.ok ? r.json() : null)).then((t) => {
+  if (!t || !t.live) return;
+  const st = document.querySelector("#verify .rows .tag.soon"); if (st) { st.textContent = "LIVE"; st.classList.remove("soon"); st.classList.add("live"); }
+  $("caBox").innerHTML = `<a href="${t.explorer}" target="_blank" rel="noopener">${t.ca}</a>`;
+  const tot = t.totals || {}, rows = [
+    ["Buy", t.buy ? `<a href="${t.buy}" target="_blank" rel="noopener">Pons launchpad</a>` : "—"],
+    ["Burned", t.burnedPct != null ? `${fmtN(t.burned)} (${t.burnedPct.toFixed(2)}% of supply)` : "—"],
+    ["Buybacks", `${tot.buybacks || 0} · $` + fmtN(tot.buybackUsd, 2)],
+    ["Dev burn", tot.devTokens ? fmtN(tot.devTokens) + " $CRUSADE" : "—"],
+  ];
+  const ca = $("caBox").closest(".r"); if (ca && !document.getElementById("tokLive")) ca.insertAdjacentHTML("afterend", `<div id="tokLive">${rows.map(([k, v]) => `<div class="r"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`);
+  const tx = (t.burns || [])[0]; if (tx) document.getElementById("tokLive").insertAdjacentHTML("beforeend", `<div class="r"><span>Last burn</span><b><a href="${t.explorer.split("/token/")[0]}/tx/${tx.tx}" target="_blank" rel="noopener">${tx.kind === "buyback" ? "buy & burn" : tx.kind === "dev" ? "dev burn" : "burn"} · ${fmtN(tx.amount)}</a></b></div>`);
+}).catch(() => {});
 
 
 /* ---------- motion ---------- */

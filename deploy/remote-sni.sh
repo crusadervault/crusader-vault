@@ -16,8 +16,10 @@ WorkingDirectory=$APP
 ExecStart=$(command -v node) server.mjs
 Restart=always
 RestartSec=5
-Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORT
-MemoryMax=200M
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORT DATA_DIR=/var/lib/crusadervault
+StateDirectory=crusadervault
+StateDirectoryMode=0700
+MemoryMax=300M
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true

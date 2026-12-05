@@ -6,3 +6,5 @@ vault/cache/
 web/src-img/
 konten-x/
 PLAN.md
+web/.data/
+web/node_modules/
